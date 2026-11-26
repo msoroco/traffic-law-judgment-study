@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic law judgment</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./config.js"></script>
+  <script src="./player.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <h1>Traffic law judgment</h1>
+    <p class="lead">Watch the clip and judge the subject vehicle. The readings beside the video move with it.</p>
+    <ul class="meanings">
+      <li><b>Compliant</b> — the subject follows the law.</li>
+      <li><b>Violating</b> — the subject breaks the law.</li>
+      <li><b>Not applicable</b> — the law does not apply, for example because a condition is missing.</li>
+      <li><b>Cannot assess</b> — the clip does not show enough for you to choose. This is not a verdict — use sparingly.</li>
+    </ul>
+    <label class="name">Your name
+      <input id="name" type="text" autocomplete="name" maxlength="80">
+    </label>
+    <p id="progress" class="progress" hidden></p>
+    <p id="message" class="message" role="status"></p>
+    <section id="study" hidden>
+      <p id="video-name" class="video-name"></p>
+      <section id="study-player">
+        <div class="stage">
+          <div class="screen"><video id="study-video" muted autoplay loop playsinline controls></video></div>
+          <div class="readout">
+            <div class="clockrow">
+              <div class="timewrap"><span class="dot" id="study-dot"></span><div class="clock" id="study-clock">0:00.0</div></div>
+              <div class="rates" id="study-rates">
+                <button type="button" data-rate="0.5">0.5×</button>
+                <button type="button" data-rate="1" class="on">1×</button>
+                <button type="button" data-rate="1.5">1.5×</button>
+                <button type="button" data-rate="2">2×</button>
+                <button type="button" data-rate="4">4×</button>
+              </div>
+            </div>
+            <div id="study-live"></div>
+            <div class="crowd" id="study-crowd"></div>
+            <div class="steady" id="study-steady"></div>
+            <div class="note" id="study-note"></div>
+          </div>
+        </div>
+        <aside id="study-define" hidden>
+          <p class="def-id"></p>
+          <h3></h3>
+          <p class="def-body"></p>
+        </aside>
+      </section>
+      <p id="preview" class="preview" hidden>Researcher preview. This case has not been approved for participants.</p>
+      <section id="law" class="law" hidden></section>
+      <details id="notes" hidden><summary>Evidence notes</summary><div id="notes-body"></div></details>
+      <h2>Your judgment</h2>
+      <p id="earlier" class="earlier" hidden>Earlier clip.</p>
+      <form id="judgment">
+        <div class="choices" id="choices"></div>
+        <label class="reason">Brief reasoning (recommended. mandatory only for Cannot assess)
+          <textarea id="reason" maxlength="2000" rows="3"></textarea>
+        </label>
+        <div class="actions">
+          <button type="button" id="back" hidden>Back</button>
+          <button type="submit" id="forward">Save and next</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
