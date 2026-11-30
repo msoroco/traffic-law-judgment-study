@@ -177,7 +177,7 @@ window.mountPlayer = function mountPlayer(model) {
       const on = !!shown && frame != null;
       channel.row.hidden = !on;
       if (on) visible[channel.who] = true;
-      if (on && channel.num.textContent !== shown) channel.num.textContent = shown;
+      if (channel.num.textContent !== shown) channel.num.textContent = shown;
     }
     root.querySelectorAll(".who").forEach(heading => { heading.hidden = !visible[heading.dataset.who]; });
   }

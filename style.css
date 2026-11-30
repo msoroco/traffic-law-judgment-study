@@ -39,6 +39,7 @@ button:disabled {opacity:.55; cursor:default;}
 #study-player .rates button.on {color:#f7f4ee; font-weight:680;}
 #study-player .who {margin-top:6px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#8492a6;}
 #study-player .row {display:flex; flex-direction:column; align-items:flex-start; gap:1px; padding:3px 0;}
+#study-player .row[hidden], #study-player .who[hidden], #study-player .crowd[hidden] {display:none;}
 #study-player .numwrap {display:flex; align-items:baseline; gap:8px; min-width:0; max-width:100%;}
 #study-player .num {font-variant-numeric:tabular-nums; font-size:22px; font-weight:620; letter-spacing:-.03em; color:#f7f4ee;}
 #study-player .row.hero .num {font-size:30px; line-height:1.05;}
