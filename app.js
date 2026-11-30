@@ -73,14 +73,12 @@ async function loadSession(options = {}) {
   await showCursor();
 }
 
-async function showCursor() {
-  const history = session.history || [];
-  const ids = history.map(row => row.trial_id);
-  if (session.frontier && !ids.includes(session.frontier)) ids.push(session.frontier);
-  const trialId = ids[cursor];
-  const saved = history.find(row => row.trial_id === trialId) || null;
-  const atFrontier = trialId === session.frontier && !saved;
-  say("Loading the clip…");
+function reviewClipId() {
+  const id = new URLSearchParams(location.search).get("clip") || "";
+  return /^t-[0-9a-f]{16}$/.test(id) ? id : "";
+}
+
+async function presentClip(trialId) {
   const response = await fetch("./clips/" + trialId + ".json", {cache: "no-cache"});
   if (!response.ok) throw new Error("This clip is not on the site.");
   clip = await response.json();
@@ -107,6 +105,18 @@ async function showCursor() {
   });
   notes.hidden = !(clip.limitations || []).length;
   window.mountPlayer(clip.player);
+  return clip;
+}
+
+async function showCursor() {
+  const history = session.history || [];
+  const ids = history.map(row => row.trial_id);
+  if (session.frontier && !ids.includes(session.frontier)) ids.push(session.frontier);
+  const trialId = ids[cursor];
+  const saved = history.find(row => row.trial_id === trialId) || null;
+  const atFrontier = trialId === session.frontier && !saved;
+  say("Loading the clip…");
+  await presentClip(trialId);
   const choices = $("choices");
   choices.replaceChildren();
   const prior = saved && saved.status === "skipped" ? "Cannot assess" : LABEL[saved && saved.verdict];
@@ -174,6 +184,14 @@ document.getElementById("back").addEventListener("click", () => {
   cursor -= 1;
   showCursor().catch(error => say(error.message));
 });
+const linkedClip = reviewClipId();
+if (linkedClip) {
+  $("name").closest("label").hidden = true;
+  $("judgment").hidden = true;
+  say("Loading the clip…");
+  presentClip(linkedClip).then(() => say("")).catch(error => say(error.message));
+}
+
 document.getElementById("judgment").addEventListener("submit", (event) => {
   event.preventDefault();
   if (busy || $("forward").hidden) return;
